@@ -4,7 +4,7 @@
     "ghcr.io/devcontainers/features/node:1": { "version": "24" }
   },
   "postCreateCommand": "npm ci",
-  "postStartCommand": "GEV_ALLOWED_HOSTS=$CODESPACE_NAME-4173.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN nohup npm run dev > /tmp/gev.log 2>&1 &",
+  "postStartCommand": "setsid nohup env GEV_ALLOWED_HOSTS=$CODESPACE_NAME-4173.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN npm run dev > /tmp/gev.log 2>&1 < /dev/null &",
   "portsAttributes": {
     "4173": { "label": "Gods Eye View", "visibility": "public", "onAutoForward": "notify" }
   },
